@@ -1,2 +1,13 @@
-// Custom HTML5 video player component with play/pause, volume, seek bar, and fullscreen
+const VideoPlayer = ({ src, poster }) => {
+  return (
+    <video
+      src={src}
+      poster={poster}
+      controls
+      autoPlay
+      className="w-full aspect-video rounded-xl bg-black"
+    />
+  );
+};
 
+export default VideoPlayer;
