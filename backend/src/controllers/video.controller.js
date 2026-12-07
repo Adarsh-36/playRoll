@@ -100,19 +100,19 @@ const publishAVideo = asyncHandler(async (req, res) => {
     const videoUpload = await uploadOnCloudinary(videoLocalPath)
     const thumbnailUpload = await uploadOnCloudinary(thumbnailLocalPath)
 
-    if (!videoUpload?.url) {
+    if (!videoUpload?.secure_url) {
         throw new ApiError(500, "Failed to upload video to Cloudinary")
     }
 
-    if (!thumbnailUpload?.url) {
+    if (!thumbnailUpload?.secure_url) {
         throw new ApiError(500, "Failed to upload thumbnail to Cloudinary")
     }
 
     const video = await Video.create({
         title: title.trim(),
         description: description.trim(),
-        video: videoUpload.url,
-        thumbnail: thumbnailUpload.url,
+        video: videoUpload.secure_url,
+        thumbnail: thumbnailUpload.secure_url,
         duration: videoUpload.duration || 0,
         owner: req.user?._id,
         isPublished: true
@@ -259,8 +259,8 @@ const updateVideo = asyncHandler(async (req, res) => {
 
     if (thumbnailLocalPath) {
         const thumbnail = await uploadOnCloudinary(thumbnailLocalPath)
-        if (thumbnail?.url) {
-            thumbnailUrl = thumbnail.url
+        if (thumbnail?.secure_url) {
+            thumbnailUrl = thumbnail.secure_url
             // Optionally delete old thumbnail from cloudinary
             await deleteFromCloudinary(video.thumbnail)
         }
